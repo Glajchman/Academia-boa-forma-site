@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boa Forma Fitness, Sapiranga (proposta)</title>
+<meta name="claude:search" content="Proposta demonstrativa de site para uma academia, em vermelho, preto e branco, com animações. Mostra motivos para treinar, modalidades, horários, perguntas frequentes e botão de WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#0e0e0e;--tinta:#f2f2f2;--red:#d90416;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--papel);color:var(--tinta);font:17px/1.6 Archivo,system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 20px}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.aviso{background:#1c1c1c;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+.cores{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.cores button{font:inherit;cursor:pointer;background:#fff;color:#0a0a0a;border:2px solid #ccc;border-radius:20px;padding:2px 12px}
+.cores button[aria-pressed=true]{border-color:#0a0a0a}
+.cores i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+header{background:var(--base,#0a0a0a);color:#fff;position:relative;overflow:hidden;padding:20px 0 90px}
+header:after{content:"";position:absolute;right:-20%;top:0;bottom:0;width:45%;background:var(--red);transform:skewX(-14deg);animation:entra 1s cubic-bezier(.2,.8,.2,1) both}
+header .w{position:relative;z-index:1}
+nav{display:flex;flex-wrap:wrap;gap:6px;font-weight:900;font-size:16px;text-transform:uppercase;margin-bottom:64px;background:var(--red);padding:8px;border:2px solid #fff;box-shadow:6px 6px 0 #000}
+nav a{text-decoration:none;flex:1 1 auto;text-align:center;padding:8px 12px;transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible{background:#fff;color:#0a0a0a}
+h1{font-size:clamp(3.4rem,15vw,9rem);line-height:.88;font-weight:900;font-stretch:125%;text-transform:uppercase;overflow-wrap:anywhere}
+h1 span{display:block;animation:sobe .7s both}h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s}
+header p{max-width:32ch;margin:24px 0 30px;font-size:1.25rem}
+.btn{display:inline-block;background:var(--red);color:#fff;border:2px solid #fff;font-weight:800;padding:15px 26px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:#000;transform:translateY(-3px)}
+.fita{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-weight:900;font-stretch:70%;font-size:1.7rem;padding:10px 0}
+.fita div{display:inline-block;animation:corre 22s linear infinite}
+section,section.w{padding-top:72px}
+h2{font-size:clamp(2rem,6vw,3.2rem);line-height:1;font-weight:900;font-stretch:115%;margin-bottom:28px}
+.nums{display:flex;flex-wrap:wrap;gap:32px}
+.cartao{perspective:900px}
+.cartao .nums{background:var(--papel);border:1px solid #8885;border-top:8px solid var(--red);border-radius:16px;padding:32px 28px;justify-content:space-around;text-align:center;box-shadow:0 calc(var(--p,1)*28px) calc(var(--p,1)*50px) #0006;transform:translateY(calc((1 - var(--p,1))*90px)) rotateX(calc((1 - var(--p,1))*35deg)) scale(calc(.85 + var(--p,1)*.15));transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.cartao .nums{transform:none}}
+.nums b{display:block;font-size:3.6rem;line-height:1;color:var(--red);font-weight:900}
+.motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.motivos article{border-top:6px solid var(--red);padding-top:14px}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.planos article{display:flex;flex-direction:column;min-height:420px;background:#171717;border:1px solid #333;border-top:8px solid var(--red);padding:24px 20px;transition:transform .25s,border-color .25s}
+.planos article:hover{transform:translateY(-8px);border-color:var(--red)}
+.planos h3{font-family:'Permanent Marker',cursive;font-size:2rem;font-weight:400}
+.planos ul{padding-left:18px;margin:18px 0 24px}.planos li{margin-bottom:8px}.planos li::marker{color:var(--red)}
+.planos .btn{margin-top:auto;text-align:center}
+.pix{display:none;position:fixed;top:0;bottom:0;width:calc((100vw - 960px)/2);pointer-events:none;flex-direction:column;justify-content:space-around;align-items:center;font-family:'Permanent Marker',cursive;font-size:clamp(1.4rem,2.6vw,3rem);line-height:1;z-index:2;opacity:.55}
+.pix.e{left:0}.pix.d{right:0}
+.pix span{transform:rotate(-12deg);color:var(--red);text-shadow:3px 3px 0 #000;border-bottom:4px solid currentColor}
+.pix span:nth-child(even){transform:rotate(9deg);color:#eee;border:0}
+@media (min-width:1240px){.pix{display:flex}}
+h3{font-size:1.3rem;line-height:1.25;margin-bottom:6px}
+.preto{background:var(--base,#0a0a0a);color:#fff;margin-top:72px;padding-bottom:72px}
+details{border-bottom:1px solid #777;padding:16px 0}
+summary{cursor:pointer;font-weight:800;font-size:1.3rem}
+details p{margin-top:8px;max-width:60ch}
+details[open] p{animation:sobe .35s both}
+.dia{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #8886}
+.hoje{background:var(--red);color:#fff;font-weight:800}
+#estado{font-weight:800;margin-bottom:14px}
+.zap{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+footer{background:var(--base,#0a0a0a);color:#fff;padding:40px 0 100px;margin-top:72px}
+.js .r{opacity:0;transform:translateY(30px);transition:.7s}.js .r.ok{opacity:1;transform:none}
+@keyframes entra{from{transform:translateX(100%) skewX(-14deg)}}
+@keyframes sobe{from{opacity:0;transform:translateY(40px)}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .r{opacity:1;transform:none}}
+.logo{display:inline-block;max-width:100%;background:#000;padding:22px;font-size:0;animation:sobe .8s both}.logo img{width:560px;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="aviso">Proposta demonstrativa. Este não é o site oficial da academia.<div class="cores"></div></div>
+<div class="pix e" aria-hidden="true"><span>FORÇA</span><span>SEM DESCULPA</span><span>FOCO</span><span>+1 REP</span></div>
+<div class="pix d" aria-hidden="true"><span>TREINA!</span><span>RAÇA</span><span>NÃO PARA</span><span>BOA FORMA</span></div>
+<header><div class="w">
+<nav><a href="#motivos">Por que treinar aqui</a><a href="#aulas">Modalidades</a><a href="#planos">Planos</a><a href="#horarios">Horários</a><a href="#duvidas">Dúvidas</a></nav>
+<h1 class="logo"><img alt="Boa Forma Fitness" width="910" height="212" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MTAgMjEyIiB3aWR0aD0iOTEwIiBoZWlnaHQ9IjIxMiI+PGcgZmlsbD0iI2QwMTYxYyIgZmlsbC1ydWxlPSJldmVub2RkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMy41IDApIHNrZXdYKC0xMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4IDE1KSIgZD0iTTAgMEg2MlE5MiAwIDkyIDMxUTkyIDUwIDc3IDU4UTk2IDY2IDk2IDg3UTk2IDExOCA2MiAxMThIMFpNMzIgMjVWNDZINTNRNjMgNDYgNjMgMzUuNVE2MyAyNSA1MyAyNVpNMzIgNzBWOTNINTVRNjYgOTMgNjYgODEuNVE2NiA3MCA1NSA3MFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkgMTUpIiBkPSJNNDUuMCAtMkM3Ny40IC0yIDkwIDIyIDkwIDU5Uzc3LjQgMTIwIDQ1LjAgMTIwUzAgOTYgMCA1OVMxMi42MDAwMDAwMDAwMDAwMDEgLTIgNDUuMCAtMlpNNDUuMCAyOUMzMy4zIDI5IDI5LjcwMDAwMDAwMDAwMDAwMyA0MCAyOS43MDAwMDAwMDAwMDAwMDMgNTlTMzMuMyA4OSA0NS4wIDg5UzYwLjMwMDAwMDAwMDAwMDAwNCA3OCA2MC4zMDAwMDAwMDAwMDAwMDQgNTlTNTYuNyAyOSA0NS4wIDI5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxNiAxNSkiIGQ9Ik0wIDExOEwyOS4xMjAwMDAwMDAwMDAwMDUgMEg3NC44OEwxMDQgMTE4SDcwLjcyTDY2LjU2IDk3SDM3LjQ0TDMzLjI4IDExOFpNNDIuNjQgNzJINjEuMzZMNTIuMCAzMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTcgMTUpIiBkPSJNMCAwSDc2VjI5SDMzVjQ4SDY5Vjc1SDMzVjExOEgwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzOCAxNSkiIGQ9Ik00Ni41IC0yQzc5Ljk4IC0yIDkzIDIyIDkzIDU5Uzc5Ljk4IDEyMCA0Ni41IDEyMFMwIDk2IDAgNTlTMTMuMDIwMDAwMDAwMDAwMDAxIC0yIDQ2LjUgLTJaTTQ2LjUgMjlDMzQuNDEgMjkgMzAuNjkgNDAgMzAuNjkgNTlTMzQuNDEgODkgNDYuNSA4OVM2Mi4zMSA3OCA2Mi4zMSA1OVM1OC41OSAyOSA0Ni41IDI5WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU0MSAxNSkiIGQ9Ik0wIDBINTVROTAgMCA5MCAzNlE5MCA2MiA3MCA3Mkw5NCAxMThINTlMNDIgNzhIMzNWMTE4SDBaTTMzIDI2VjU0SDQ4UTU5IDU0IDU5IDQwVDQ4IDI2WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0MyAxNSkiIGQ9Ik0wIDExOEw5IDBINDVMNjMgNThMODEgMEgxMTdMMTI2IDExOEg5Nkw5MiA1NUw3NyAxMDhINDlMMzQgNTVMMzAgMTE4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3OCAxNSkiIGQ9Ik0wIDExOEwyOS4xMjAwMDAwMDAwMDAwMDUgMEg3NC44OEwxMDQgMTE4SDcwLjcyTDY2LjU2IDk3SDM3LjQ0TDMzLjI4IDExOFpNNDIuNjQgNzJINjEuMzZMNTIuMCAzMVoiLz48L2c+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNS44IDApIHNrZXdYKC0xMCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4MCAxNTkpIiBkPSJNMCA0NFYwSDI0TTAgMjFIMjAiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjUgMTU5KSIgZD0iTTAgMFY0NCIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1NCAxNTkpIiBkPSJNMCAwSDMwTTE1IDBWNDQiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MDkgMTU5KSIgZD0iTTAgNDRWMEwyOCA0NFYwIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzYzIDE1OSkiIGQ9Ik0yNCAwSDBWNDRIMjRNMCAyMkgyMCIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgwOCAxNTkpIiBkPSJNMjcgNlEyMCAtMSAxMSAxUTAgNCAyIDEzUTQgMjAgMTUgMjJRMjkgMjUgMjcgMzRRMjUgNDUgMTIgNDRRNCA0NCAwIDM4Ii8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODUzIDE1OSkiIGQ9Ik0yNyA2UTIwIC0xIDExIDFRMCA0IDIgMTNRNCAyMCAxNSAyMlEyOSAyNSAyNyAzNFEyNSA0NSAxMiA0NFE0IDQ0IDAgMzgiLz48L2c+PC9zdmc+"></h1>
+<p>Seu treino começa no Centro de Sapiranga. Venha conhecer a estrutura e a equipe.</p>
+<a class="btn" data-wa href="#">Agendar aula experimental</a>
+</div></header>
+<div class="fita" aria-hidden="true"><div></div></div>
+<main>
+<section class="w cartao"><div class="nums"><div><b data-n="4.8">4,8</b>nota no Google</div><div><b data-n="296">296</b>avaliações no Google</div><div><b data-n="16">16</b>horas por dia, de segunda a sexta</div></div></section>
+<section class="w r" id="motivos"><h2>Por que treinar aqui</h2><div class="motivos">
+<article><h3>Ambiente climatizado</h3><p>Conforto para manter o ritmo no calor do verão e no frio do inverno.</p></article>
+<article><h3>Equipe que acompanha</h3><p>Alunos destacam instrutores atenciosos, que orientam a execução dos exercícios.</p></article>
+<article><h3>Espaço e equipamentos</h3><p>Estrutura ampla, com bons aparelhos para treinar força e condicionamento.</p></article>
+<article><h3>Horário que cabe no dia</h3><p>Treine antes do trabalho, a partir das 6h, ou à noite, até as 22h.</p></article>
+<article><h3>No Centro</h3><p>Fica na Rua Padre Réus, fácil de encaixar na rotina. A entrada é acessível para cadeirantes.</p></article>
+<article><h3>Aceita benefícios</h3><p>A academia está no Wellhub e no TotalPass. Confira se o seu plano dá acesso.</p></article>
+</div></section>
+<div class="preto"><section class="w r" id="aulas"><h2>Modalidades</h2>
+<details open><summary>Musculação</summary><p>Ganho de força e massa muscular, com cargas ajustadas ao seu nível. Serve para quem está começando e para quem já treina.</p></details>
+<details><summary>CrossFit</summary><p>Treino intenso e variado, que mistura força, resistência e agilidade em sessões curtas.</p></details>
+<details><summary>Aulas aeróbicas</summary><p>Aulas em grupo, com música, para melhorar o fôlego e gastar energia.</p></details>
+<details><summary>Jump</summary><p>Exercícios sobre um minitrampolim, que trabalham pernas, equilíbrio e resistência.</p></details>
+<details><summary>Massagem relaxante</summary><p>Um momento para aliviar a tensão. Consulte disponibilidade e valores.</p></details>
+</section></div>
+<section class="w r" id="planos"><h2>Planos</h2>
+<p style="margin-bottom:24px;font-weight:800">Somente demonstrativo: planos e valores fictícios, que não são da academia.</p>
+<div class="planos">
+<article><h3>Mensal</h3><p><b>R$ 120/mês (exemplo)</b></p><ul><li>Musculação</li><li>Orientação da equipe</li><li>Sem fidelidade</li></ul><a class="btn" data-wa="Mensal" href="#">Quero o Mensal</a></article>
+<article><h3>Trimestral</h3><p><b>R$ 105/mês (exemplo)</b></p><ul><li>Musculação</li><li>Aulas aeróbicas e jump</li><li>Avaliação física inicial</li><li>Contrato de 3 meses</li></ul><a class="btn" data-wa="Trimestral" href="#">Quero o Trimestral</a></article>
+<article><h3>Anual</h3><p><b>R$ 90/mês (exemplo)</b></p><ul><li>Todas as modalidades</li><li>CrossFit incluído</li><li>Reavaliação a cada 3 meses</li><li>Contrato de 12 meses</li></ul><a class="btn" data-wa="Anual" href="#">Quero o Anual</a></article>
+</div></section>
+<section class="w r" id="horarios"><h2>Horários</h2><p id="estado"></p><div id="semana"></div><p>Em feriados, confirme pelo WhatsApp.</p></section>
+<section class="w r" id="duvidas"><h2>Dúvidas comuns</h2>
+<details><summary>Nunca treinei. Posso começar?</summary><p>Pode. Avise a equipe que é sua primeira vez para receber orientação desde o início. Se tiver algum problema de saúde, fale antes com um médico.</p></details>
+<details><summary>O que levar no primeiro dia?</summary><p>Roupa confortável, tênis, toalha e garrafa de água.</p></details>
+<details><summary>Quanto custa?</summary><p>Peça os planos e valores atualizados pelo WhatsApp.</p></details>
+</section>
+<section class="w r"><h2>Onde estamos</h2><p>Rua Padre Réus, 120, Centro, Sapiranga, RS</p><p style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Academia+Boa+Forma+Fitness+Rua+Padre+R%C3%A9us+120+Sapiranga">Abrir no mapa</a></p></section>
+</main>
+<footer><div class="w">(51) 99817-7855 · <a href="https://www.instagram.com/boaformaoficial_/" target="_blank" rel="noopener">Instagram</a></div></footer>
+<a class="btn zap" data-wa href="#">WhatsApp</a>
+<script>
+[['Vermelho','#d90416','#0a0a0a'],['Vinho','#9b0f2b','#160509'],['Laranja','#c2410c','#14100e'],['Azul','#1d4ed8','#07102b']].forEach(([nome,cor,base],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i style="background:'+cor+'"></i>'+nome;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{const s=document.documentElement.style;s.setProperty('--red',cor);s.setProperty('--base',base);document.querySelectorAll('.cores button').forEach(x=>x.setAttribute('aria-pressed',x===b))};document.querySelector('.cores').append(b)});
+const cartao=document.querySelector('.cartao');
+const sobe=()=>{const p=(innerHeight-cartao.getBoundingClientRect().top)/(innerHeight*.55);cartao.style.setProperty('--p',Math.min(1,Math.max(0,p)))};
+addEventListener('scroll',sobe,{passive:true});addEventListener('resize',sobe);sobe();
+const wa='https://wa.me/5551998177855?text='+encodeURIComponent('Olá! Quero agendar uma aula experimental.');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=a.dataset.wa?'https://wa.me/5551998177855?text='+encodeURIComponent('Olá! Vi o plano '+a.dataset.wa+' no site e quero saber mais.'):wa;a.target='_blank';a.rel='noopener'});
+document.querySelector('.fita div').textContent='MUSCULAÇÃO / CROSSFIT / JUMP / AERÓBICAS / '.repeat(8);
+const d=[['Domingo'],['Segunda',6,22],['Terça',6,22],['Quarta',6,22],['Quinta',6,22],['Sexta',6,22],['Sábado',8,12]];
+const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const t=n.getDay(),h=n.getHours()+n.getMinutes()/60;
+semana.innerHTML=[1,2,3,4,5,6,0].map(k=>{const[m,a,b]=d[k];return `<div class="dia${k===t?' hoje':''}"><span>${m}</span><span>${a?a+'h às '+b+'h':'Fechado'}</span></div>`}).join('');
+const[,a,b]=d[t];estado.textContent=a&&h>=a&&h<b?'Aberta agora, até '+b+'h':'Fechada agora';
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ok');o.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.r').forEach(x=>o.observe(x));}
+</script>
+</body>
+</html>
